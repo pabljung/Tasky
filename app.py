@@ -8,6 +8,8 @@ import pyautogui
 pyautogui.FAILSAFE = True
 pyautogui.PAUSE = 0.003
 
+continuous_loop = False
+current_lang = "en"
 paused = False
 stopped = False
 speed = 1.0
@@ -21,43 +23,86 @@ BTN_HOVER = "#3a3a3a"
 TXT = "#ffffff"
 ACCENT = "#4da6ff"
 
+LANG = {
+    "en": {
+        "start": "Start",
+        "pause": "Pause",
+        "resume": "Resume",
+        "stop": "Stop",
+        "open": "Open File",
+        "save": "Save",
+        "loop": "Continuous Loop",
+        "speed": "Speed",
+        "ready": "Ready",
+        "running": "Running",
+        "paused": "Paused",
+        "stopped": "Stopped",
+        "done": "Finished"
+    },
+    "pt": {
+        "start": "Iniciar",
+        "pause": "Pausar",
+        "resume": "Continuar",
+        "stop": "Parar",
+        "open": "Abrir Arquivo",
+        "save": "Salvar",
+        "loop": "Loop Contínuo",
+        "speed": "Velocidade",
+        "ready": "Pronto",
+        "running": "Executando",
+        "paused": "Pausado",
+        "stopped": "Parado",
+        "done": "Finalizado"
+    }
+}
+
+def t(key):
+    return LANG[current_lang][key]
+
+
 # ================= PLAYER =================
 def play():
-    global paused, stopped
-    status.set("Rodando")
+    global paused, stopped, continuous_loop
 
-    for e in events:
-        if stopped:
-            status.set("Parado")
-            return
+    status.set(t("running"))
 
-        while paused:
-            time.sleep(0.05)
+    while True:
+        for e in events:
+            if stopped:
+                status.set(t("stopped"))
+                return
 
-        time.sleep((e["delay"] / 1000) / speed)
+            while paused:
+                time.sleep(0.05)
 
-        try:
-            t, d = e["type"], e["data"]
+            time.sleep((e["delay"] / 1000) / speed)
 
-            if t == "MOVE":
-                x, y = map(int, d.split(","))
-                pyautogui.moveTo(x, y, duration=0)
+            try:
+                tpe, data = e["type"], e["data"]
 
-            elif t == "MOUSE_DOWN":
-                pyautogui.mouseDown(button=d.lower())
+                if tpe == "MOVE":
+                    x, y = map(int, data.split(","))
+                    pyautogui.moveTo(x, y, duration=0)
 
-            elif t == "MOUSE_UP":
-                pyautogui.mouseUp(button=d.lower())
+                elif tpe == "MOUSE_DOWN":
+                    pyautogui.mouseDown(button=data.lower())
 
-            elif t == "KEY_DOWN":
-                pyautogui.keyDown(d)
+                elif tpe == "MOUSE_UP":
+                    pyautogui.mouseUp(button=data.lower())
 
-            elif t == "KEY_UP":
-                pyautogui.keyUp(d)
-        except:
-            pass
+                elif tpe == "KEY_DOWN":
+                    pyautogui.keyDown(data)
 
-    status.set("Finalizado")
+                elif tpe == "KEY_UP":
+                    pyautogui.keyUp(data)
+            except:
+                pass
+
+        if not continuous_loop:
+            break
+
+    status.set(t("done"))
+
 
 # ================= FILE =================
 def open_file():
@@ -73,22 +118,24 @@ def open_file():
         for line in file:
             if line.startswith("#") or not line.strip():
                 continue
-            t, d, data = line.strip().split("|")
-            events.append({"type": t, "delay": int(d), "data": data})
+            tpe, d, data = line.strip().split("|")
+            events.append({"type": tpe, "delay": int(d), "data": data})
 
     refresh()
-    status.set("Pronto")
+    status.set(t("ready"))
+
 
 def save_file():
     if not current_file:
         return
 
     with open(current_file, "w", encoding="utf-8") as f:
-        f.write("# InformaalTask Recording File\n")
+        f.write("# Tasky Recording File\n")
         for e in events:
             f.write(f"{e['type']}|{e['delay']}|{e['data']}\n")
 
-    messagebox.showinfo("Salvo", "Arquivo salvo com sucesso")
+    messagebox.showinfo("Tasky", t("save"))
+
 
 # ================= UI LOGIC =================
 def refresh():
@@ -99,26 +146,31 @@ def refresh():
             f"{i:04d}  {e['type']}  {e['delay']}ms  {e['data']}"
         )
 
+
 def start():
     global paused, stopped
     paused = False
     stopped = False
     threading.Thread(target=play, daemon=True).start()
 
+
 def pause():
     global paused
     paused = True
-    status.set("Pausado")
+    status.set(t("paused"))
+
 
 def resume():
     global paused
     paused = False
-    status.set("Rodando")
+    status.set(t("running"))
+
 
 def stop():
     global stopped
     stopped = True
-    status.set("Parado")
+    status.set(t("stopped"))
+
 
 def set_speed():
     global speed
@@ -128,13 +180,23 @@ def set_speed():
     except:
         pass
 
+
+# ================= LOOP TOGGLE =================
+
+def toggle_loop():
+    global continuous_loop
+    continuous_loop = loop_var.get()
+
+
 # ================= UI =================
 root = tk.Tk()
-root.title("InformaalTask PRO")
+root.iconbitmap("tasky.ico")
+root.title("Tasky")
 root.geometry("900x520")
 root.configure(bg=BG)
+loop_var = tk.BooleanVar(master=root, value=False)
 
-status = tk.StringVar(value="Parado")
+status = tk.StringVar(value=t("ready"))
 
 # Header
 header = tk.Frame(root, bg=BG)
@@ -142,7 +204,7 @@ header.pack(fill="x", pady=10)
 
 tk.Label(
     header,
-    text="InformaalTask PRO",
+    text="Tasky",
     font=("Segoe UI", 20, "bold"),
     bg=BG,
     fg=TXT
@@ -174,6 +236,7 @@ listbox.pack(side="left", fill="both", expand=True)
 panel = tk.Frame(body, bg=CARD, width=220)
 panel.pack(side="right", fill="y", padx=10)
 
+
 def btn(text, cmd):
     b = tk.Button(
         panel,
@@ -189,19 +252,33 @@ def btn(text, cmd):
     b.bind("<Leave>", lambda e: b.config(bg=BTN))
     return b
 
-btn("📂 Abrir", open_file)
-btn("▶ Start", start)
-btn("⏸ Pause", pause)
-btn("▶ Resume", resume)
-btn("⛔ Stop", stop)
-btn("💾 Salvar", save_file)
 
-tk.Label(panel, text="Speed", bg=CARD, fg=TXT).pack(pady=(10, 2))
+btn(t("open"), open_file)
+btn(t("start"), start)
+btn(t("pause"), pause)
+btn(t("resume"), resume)
+btn(t("stop"), stop)
+btn(t("save"), save_file)
+
+# Loop toggle
+tk.Checkbutton(
+    panel,
+    text=t("loop"),
+    variable=loop_var,
+    command=toggle_loop,
+    bg=CARD,
+    fg=TXT,
+    selectcolor=CARD,
+    activebackground=CARD
+).pack(anchor="w", pady=8)
+
+# Speed
+tk.Label(panel, text=t("speed"), bg=CARD, fg=TXT).pack(pady=(10, 2))
 speed_entry = tk.Entry(panel, justify="center", bg=BTN, fg=TXT, relief="flat")
 speed_entry.insert(0, "1")
 speed_entry.pack(fill="x")
 
-btn("⚡ Aplicar Speed", set_speed)
+btn("⚡ Apply Speed", set_speed)
 speed_label = tk.Label(panel, text="1x", bg=CARD, fg=ACCENT)
 speed_label.pack()
 

@@ -1,39 +1,65 @@
 # ⚡ Tasky
 
-**Tasky** é um aplicativo moderno de automação para Windows, inspirado em ferramentas como TinyTask, oferecendo recursos avançados como editor visual de timeline, controle de velocidade customizado e interface em dark mode.
+**Tasky** is a modern automation tool for Windows, inspired by applications like TinyTask, offering advanced features such as a visual timeline editor, custom speed control, and a clean dark mode interface.
 
 ---
 
-## ✨ Recursos
+## ✨ Features
 
-- ▶️ Player de macros compatível com arquivos InformaalTask
-- 🧾 Editor visual de eventos (timeline)
-- ⚡ Controle de velocidade customizado (ex: 100x)
-- 🌙 Interface moderna em dark mode
-- 🖱️ Automação de mouse e teclado
-- 📂 Abrir, editar e salvar gravações `.txt`
-- 🛑 Controles de Start / Pause / Resume / Stop
+- ▶️ Macro player compatible with InformaalTask files
+- 🧾 Visual event timeline editor
+- ⚡ Custom speed control (e.g. 100x)
+- 🌙 Modern dark mode interface
+- 🖱️ Mouse and keyboard automation
+- 📂 Open, edit, and save `.txt` recordings
+- 🛑 Start / Pause / Resume / Stop controls
+- 🔁 Continuous loop mode (toggle)
 
 ---
 
 ## 🖥️ Interface
 
-_(em breve screenshots do Tasky em ação)_
+_(Screenshots of Tasky in action coming soon)_
 
 ---
 
-## ⚙️ Tecnologias utilizadas
+## ⚙️ Technologies Used
 
 - **Python 3**
-- **Tkinter** (interface gráfica)
-- **PyAutoGUI** (automação de mouse e teclado)
-- **Threading** (execução não bloqueante)
+- **Tkinter** (GUI framework)
+- **PyAutoGUI** (mouse and keyboard automation)
+- **Threading** (non-blocking execution)
 
 ---
 
-## ▶️ Como executar
+## ▶️ How to Run
 
-### 1. Clone o repositório
+### 1. Clone the repository
 ```bash
-git clone https://github.com/SEU_USUARIO/Tasky.git
+git clone https://github.com/YOUR_USERNAME/Tasky.git
 cd Tasky
+2. Install dependencies
+bash
+
+pip install -r requirements.txt
+3. Run the application
+bash
+
+python app.py
+📦 Build Executable (.exe)
+bash
+
+pyinstaller --onefile --noconsole app.py
+The final executable will be generated in the dist/ folder.
+
+⚠️ Disclaimer
+This software performs real mouse and keyboard automation.
+Use it carefully and avoid running untrusted scripts.
+
+👤 Author
+Pablo Jung
+Project developed for educational purposes, learning, and portfolio presentation.
+
+⭐ Project Status
+🟢 Actively developed
+New features and improvements are planned.
