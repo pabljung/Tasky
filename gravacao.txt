@@ -1,0 +1,4 @@
+# teste simples
+MOVE|0|600,400
+MOUSE_DOWN|200|left
+KEY_DOWN|200|a

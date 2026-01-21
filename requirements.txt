@@ -1,3 +1,7 @@
+<<<<<<< HEAD
 pyautogui>=0.9.54
 PySide6>=6.0.0
 pyinstaller>=5.0
+=======
+pyautogui
+>>>>>>> 8a77b6cdb0de9718ec389c0bb4ff93ca5592077d
