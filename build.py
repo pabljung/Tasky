@@ -25,7 +25,7 @@ def main():
     # Build options
     app_name = "Tasky"
     main_script = "app.py"
-    icon_path = None  # You can add an icon file if desired
+    icon_path = "tasky.ico"  # Use tasky.ico as the application icon
     
     # PyInstaller command
     cmd = [
@@ -40,6 +40,8 @@ def main():
         "--hidden-import", "PySide6.QtCore",
         "--hidden-import", "PySide6.QtWidgets", 
         "--hidden-import", "PySide6.QtGui",
+        "--add-data", "ui;ui",          # Include UI directory
+        "--add-data", "tasky.ico;.",    # Include icon file
         main_script
     ]
     

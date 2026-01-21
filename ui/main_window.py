@@ -5,6 +5,7 @@ Professional macro automation application with modern UI
 
 import os
 from typing import Optional
+import sys
 from PySide6.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel, 
     QPushButton, QLineEdit, QListWidget, QFileDialog, QMessageBox,
@@ -19,6 +20,16 @@ from PySide6.QtGui import (
 from logic.macro_parser import MacroEvent, parse_macro_file
 from logic.macro_player import MacroPlayer
 from ui.toggle_switch import ToggleSwitch
+
+
+def get_resource_path(relative_path):
+    """Get absolute path to resource, works for dev and for PyInstaller"""
+    try:
+        # PyInstaller creates a temp folder and stores path in _MEIPASS
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
 
 
 class CustomTitleBar(QWidget):
@@ -46,11 +57,17 @@ class CustomTitleBar(QWidget):
         left_layout.setContentsMargins(0, 0, 0, 0)
         left_layout.setSpacing(12)
         
-        # Lightning icon
-        lightning_pixmap = self.create_svg_icon("lightning", 24, 24).pixmap(24, 24)
-        self.lightning_icon = QLabel()
-        self.lightning_icon.setPixmap(lightning_pixmap)
-        left_layout.addWidget(self.lightning_icon)
+        # App icon
+        try:
+            app_icon = QIcon(get_resource_path("tasky.ico"))
+            icon_pixmap = app_icon.pixmap(24, 24)
+        except:
+            # Fallback to lightning icon if tasky.ico not found
+            icon_pixmap = self.create_svg_icon("lightning", 24, 24).pixmap(24, 24)
+        
+        self.app_icon_label = QLabel()
+        self.app_icon_label.setPixmap(icon_pixmap)
+        left_layout.addWidget(self.app_icon_label)
         
         # Title and status container
         title_status_widget = QWidget()
@@ -563,7 +580,7 @@ class MainWindow(QMainWindow):
     def apply_theme(self):
         """Apply the premium theme"""
         # Load premium QSS theme
-        theme_path = os.path.join(os.path.dirname(__file__), "theme.premium.qss")
+        theme_path = get_resource_path(os.path.join("ui", "theme.premium.qss"))
         if os.path.exists(theme_path):
             with open(theme_path, 'r', encoding='utf-8') as f:
                 self.setStyleSheet(f.read())
