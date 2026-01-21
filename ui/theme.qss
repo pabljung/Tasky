@@ -1,0 +1,454 @@
+/*
+ * Tasky Premium Theme
+ * Professional macro automation application
+ * Modern, clean, premium design with gold accents
+ */
+
+/* ===== GLOBAL STYLES ===== */
+QWidget {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-family: 'Inter', 'Segoe UI', 'Arial', sans-serif;
+    font-size: 12px;
+    outline: none;
+}
+
+QMainWindow {
+    background-color: transparent;
+}
+
+/* ===== MAIN WINDOW ===== */
+#mainWindow {
+    background-color: #1a1a1a;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+/* ===== HEADER ===== */
+#header {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 rgba(255, 215, 0, 0.15),
+                stop:0.5 rgba(255, 237, 78, 0.12),
+                stop:1 rgba(255, 215, 0, 0.15));
+    border-radius: 16px 16px 0 0;
+    border: none;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+    height: 70px;
+}
+
+#titleLabel {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+#statusLabel {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+#statusLabel[state="ready"] {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+#statusLabel[state="running"] {
+    background-color: rgba(255, 215, 0, 0.2);
+    color: #ffd700;
+}
+
+#statusLabel[state="paused"] {
+    background-color: rgba(255, 165, 0, 0.2);
+    color: #ffa500;
+}
+
+#statusLabel[state="stopped"] {
+    background-color: rgba(244, 67, 54, 0.2);
+    color: #f44336;
+}
+
+/* ===== CUSTOM TOGGLE SWITCHES ===== */
+ToggleSwitch {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 44px;
+    height: 24px;
+}
+
+ToggleSwitch:checked {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                stop:0 rgba(255, 215, 0, 0.8),
+                stop:1 rgba(255, 237, 78, 0.6));
+    border: 1px solid rgba(255, 215, 0, 0.4);
+}
+
+ToggleSwitch::handle {
+    background-color: #ffffff;
+    border-radius: 10px;
+    width: 18px;
+    height: 18px;
+    margin: 2px;
+}
+
+ToggleSwitch:checked::handle {
+    background-color: #ffffff;
+    margin-left: 22px;
+}
+
+/* ===== BUTTONS ===== */
+QPushButton {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 8px 16px;
+    text-align: center;
+}
+
+QPushButton:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+QPushButton:pressed {
+    background-color: rgba(255, 255, 255, 0.06);
+    transform: translateY(0px);
+}
+
+QPushButton:disabled {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* PRIMARY BUTTONS */
+QPushButton[class="primary"] {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 rgba(255, 215, 0, 0.9),
+                stop:1 rgba(255, 193, 7, 0.8));
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+QPushButton[class="primary"]:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 rgba(255, 215, 0, 1.0),
+                stop:1 rgba(255, 193, 7, 0.9));
+    border-color: rgba(255, 215, 0, 0.5);
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+}
+
+QPushButton[class="primary"]:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 rgba(255, 193, 7, 0.8),
+                stop:1 rgba(255, 215, 0, 0.7));
+}
+
+/* CONTROL BUTTONS */
+QPushButton[class="control"] {
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 20px;
+    min-width: 100px;
+}
+
+QPushButton[class="control"][action="start"] {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #4CAF50,
+                stop:1 #45a049);
+    border-color: rgba(76, 175, 80, 0.3);
+}
+
+QPushButton[class="control"][action="pause"] {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #FF9800,
+                stop:1 #F57C00);
+    border-color: rgba(255, 152, 0, 0.3);
+}
+
+QPushButton[class="control"][action="resume"] {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #2196F3,
+                stop:1 #1976D2);
+    border-color: rgba(33, 150, 243, 0.3);
+}
+
+QPushButton[class="control"][action="stop"] {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #f44336,
+                stop:1 #d32f2f);
+    border-color: rgba(244, 67, 54, 0.3);
+}
+
+/* CLOSE BUTTON */
+#closeButton {
+    background-color: rgba(244, 67, 54, 0.8);
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 6px 10px;
+    min-width: 32px;
+    max-width: 32px;
+    min-height: 32px;
+    max-height: 32px;
+}
+
+#closeButton:hover {
+    background-color: rgba(244, 67, 54, 1.0);
+    transform: scale(1.05);
+}
+
+#closeButton:pressed {
+    background-color: rgba(198, 40, 40, 1.0);
+    transform: scale(0.95);
+}
+
+/* ===== INPUT FIELDS ===== */
+QLineEdit {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    color: #ffffff;
+    padding: 10px 14px;
+    font-size: 13px;
+    selection-background-color: rgba(255, 215, 0, 0.3);
+}
+
+QLineEdit:focus {
+    border-color: rgba(255, 215, 0, 0.5);
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+QLineEdit::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* ===== TIMELINE ===== */
+#timeline {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 4px;
+}
+
+QListWidget {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    padding: 8px;
+}
+
+QListWidget::item {
+    background-color: rgba(255, 255, 255, 0.04);
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 2px 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 11px;
+}
+
+QListWidget::item:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+QListWidget::item:selected {
+    background-color: rgba(255, 215, 0, 0.15);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    color: #ffffff;
+}
+
+QScrollBar:vertical {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: none;
+    border-radius: 6px;
+    width: 8px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 4px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    border: none;
+    background: none;
+    height: 0px;
+}
+
+/* ===== SECTION LABELS ===== */
+QLabel[class="section-title"] {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ===== COMPACT MODE ===== */
+#compactView {
+    background-color: #1a1a1a;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+QPushButton[class="compact-control"] {
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 8px 12px;
+    min-width: 80px;
+    max-width: 120px;
+    min-height: 36px;
+    max-height: 36px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    text-align: left;
+    padding-left: 8px;
+}
+
+QPushButton[class="compact-control"]:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+QPushButton[class="compact-control"]:pressed {
+    background-color: rgba(255, 255, 255, 0.06);
+    transform: translateY(0px);
+}
+
+QPushButton[class="compact-control"][action="start"] {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #4CAF50,
+                stop:1 #45a049);
+    border-color: rgba(76, 175, 80, 0.3);
+}
+
+QPushButton[class="compact-control"][action="pause"] {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #FF9800,
+                stop:1 #F57C00);
+    border-color: rgba(255, 152, 0, 0.3);
+}
+
+QPushButton[class="compact-control"][action="stop"] {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                stop:0 #f44336,
+                stop:1 #d32f2f);
+    border-color: rgba(244, 67, 54, 0.3);
+}
+
+QPushButton[class="compact-control"]:disabled {
+    background-color: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Icon styling for compact controls */
+QPushButton[class="compact-control"] QAbstractButton {
+    icon-size: 16px 16px;
+}
+
+/* ===== ANIMATIONS ===== */
+QPushButton {
+    transition: all 0.2s ease-in-out;
+}
+
+QLineEdit {
+    transition: all 0.2s ease-in-out;
+}
+
+ToggleSwitch {
+    transition: all 0.3s ease-in-out;
+}
+
+ToggleSwitch::handle {
+    transition: all 0.3s ease-in-out;
+}
+
+/* ===== STATUS INDICATORS ===== */
+#statusIndicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+#statusIndicator[state="ready"] {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+#statusIndicator[state="running"] {
+    background-color: #ffd700;
+    animation: pulse 1.5s infinite;
+}
+
+#statusIndicator[state="paused"] {
+    background-color: #ffa500;
+}
+
+#statusIndicator[state="stopped"] {
+    background-color: #f44336;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* ===== FILE DIALOGS ===== */
+QFileDialog {
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+
+QFileDialog QPushButton {
+    min-width: 80px;
+}
+
+/* ===== MESSAGE BOXES ===== */
+QMessageBox {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 8px;
+}
+
+QMessageBox QPushButton {
+    min-width: 80px;
+}
+
+/* ===== TOOLTIP ===== */
+QToolTip {
+    background-color: rgba(0, 0, 0, 0.9);
+    color: #ffffff;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 11px;
+}
